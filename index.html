@@ -178,11 +178,15 @@ function openEvent(id) {
  document.getElementById("eventDetails").classList.remove("hidden");
  window.scrollTo(0,0);
 }
+
 function goHome() {
- document.getElementById("eventDetails").classList.add("hidden");
- document.getElementById("home").classList.remove("hidden");
- window.scrollTo(0,0);
+  document.getElementById("eventDetails").classList.add("hidden");
+  document.getElementById("bookingConfirmation").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+  window.scrollTo(0, 0);
 }
+
+
 
 function bookingMessage() {
   const eventName = document.getElementById("eventName").textContent;
@@ -190,13 +194,24 @@ function bookingMessage() {
   const eventDay = document.getElementById("eventDay").textContent;
 
   const confirmed = confirm(
-    "BOOKING SUMMARY\n\n" +
-    "Activity: " + eventName + "\n" +
-    "Day: " + eventDay + "\n" +
-    "Time: " + eventTime + "\n" +
-    "Fee: To be announced\n\n" +
-    "Would you like to continue with this demo booking?"
+    "Confirm your demo booking for " + eventName + "?"
   );
+
+  if (confirmed) {
+    document.getElementById("bookingReference").textContent =
+      "EPM-" + Date.now().toString().slice(-6);
+
+    document.getElementById("confirmedEvent").textContent = eventName;
+    document.getElementById("confirmedSchedule").textContent =
+      eventDay + " | " + eventTime;
+
+    document.getElementById("eventDetails").classList.add("hidden");
+    document.getElementById("bookingConfirmation").classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+  }
+}
+
 
   if (confirmed) {
     alert(
