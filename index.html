@@ -126,6 +126,29 @@ footer {text-align:center;color:#8992a1;font-size:11px;padding:15px;}
    <button class="book-btn" onclick="bookingMessage()">Book Now</button>
   </div>
  </section>
+ 
+<section id="bookingConfirmation" class="hidden">
+  <div class="detail-card" style="text-align:center;padding:30px 20px;">
+    <div style="font-size:52px;color:#a77b2b;">✓</div>
+    <h2 style="margin:15px 0;">Booking Confirmed!</h2>
+    <p class="muted">Your demo booking has been successful.</p>
+
+    <div class="notice" style="margin-top:25px;text-align:left;">
+      <strong>Booking Reference</strong>
+      <h2 id="bookingReference">EPM-0001</h2>
+      <hr>
+      <strong>Activity</strong>
+      <p id="confirmedEvent"></p>
+      <strong>Day & Time</strong>
+      <p id="confirmedSchedule"></p>
+      <strong>Status</strong>
+      <p>Demo Booking Confirmed</p>
+    </div>
+
+    <button class="book-btn" onclick="goHome()">Back to Home</button>
+  </div>
+</section>
+
 </main>
 
 <footer>ETERNALS EPM · EVERY PLAYER MATTERS</footer>
