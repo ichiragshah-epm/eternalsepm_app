@@ -208,9 +208,10 @@ function bookingMessage() {
     localStorage.getItem("eternalsBookings") || "[]"
   );
 
-  const alreadyBooked = bookings.some(
-    booking => booking.event === eventName
-  );
+ const alreadyBooked = bookings.some(
+  booking => booking.event === eventName &&
+             booking.status !== "Cancelled"
+);
 
   if (alreadyBooked) {
     alert("You already have a booking for this event.");
@@ -252,6 +253,7 @@ function bookingMessage() {
 }
 
 
+
 function showBookings() {
   document.getElementById("home").classList.add("hidden");
   document.getElementById("eventDetails").classList.add("hidden");
@@ -272,9 +274,9 @@ function showBookings() {
       </div>
     `;
   } else {
-    list.innerHTML = bookings.map(booking => `
+    list.innerHTML = bookings.map((booking, index) => `
       <div class="event">
-        <div class="tag">CONFIRMED BOOKING</div>
+        <div class="tag">BOOKING</div>
         <h3>${booking.event}</h3>
         <div class="details">
           ${booking.day}<br>
@@ -282,12 +284,50 @@ function showBookings() {
           Reference: ${booking.reference}
         </div>
         <div class="notice">Status: ${booking.status}</div>
+        ${
+          booking.status !== "Cancelled"
+          ? `<button class="book-btn" onclick="cancelBooking(${index})">Cancel Booking</button>`
+          : `<p style="color:#a04b43;font-weight:bold;">This booking has been cancelled.</p>`
+        }
       </div>
     `).join("");
   }
 
   window.scrollTo(0, 0);
 }
+
+
+  window.scrollTo(0, 0);
+}
+
+
+function cancelBooking(index) {
+  const confirmed = confirm(
+    "Are you sure you want to cancel this booking?"
+  );
+
+  if (!confirmed) return;
+
+  const bookings = JSON.parse(
+    localStorage.getItem("eternalsBookings") || "[]"
+  );
+
+  if (!bookings[index] || bookings[index].status === "Cancelled") {
+    return;
+  }
+
+  bookings[index].status = "Cancelled";
+
+  localStorage.setItem(
+    "eternalsBookings",
+    JSON.stringify(bookings)
+  );
+
+  alert("Your booking has been cancelled.");
+
+  showBookings();
+}
+
  
 function comingSoon(section) {
  alert(section+" will be available in an upcoming update.");
