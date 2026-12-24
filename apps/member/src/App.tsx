@@ -1,6 +1,6 @@
 export default function App() {
   return <main className="page">
-    <header className="topbar"><div className="brand-mark">E</div><div><strong>ETERNALS EPM</strong><span>EVERY PLAYER MATTERS</span></div></header>
+    <header className="topbar"><img className="brand-logo" src="/eternalsepm_app/446551.webp" alt="Eternals EPM logo" /><div><strong>ETERNALS EPM</strong><span>EVERY PLAYER MATTERS</span></div></header>
     <section className="hero">
       <p className="eyebrow">MEMBER PORTAL</p>
       <h1>Your game.<br /><em>Your community.</em></h1>
