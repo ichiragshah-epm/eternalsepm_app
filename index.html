@@ -254,6 +254,7 @@ function bookingMessage() {
 
 
 
+
 function showBookings() {
   document.getElementById("home").classList.add("hidden");
   document.getElementById("eventDetails").classList.add("hidden");
@@ -267,34 +268,44 @@ function showBookings() {
   const list = document.getElementById("bookingsList");
 
   if (bookings.length === 0) {
-    list.innerHTML = `
-      <div class="detail-card">
-        <h3>No bookings yet</h3>
-        <p class="muted">Your confirmed bookings will appear here.</p>
-      </div>
-    `;
+    list.innerHTML =
+      '<div class="detail-card">' +
+      '<h3>No bookings yet</h3>' +
+      '<p class="muted">Your confirmed bookings will appear here.</p>' +
+      '</div>';
   } else {
-    list.innerHTML = bookings.map((booking, index) => `
-      <div class="event">
-        <div class="tag">BOOKING</div>
-        <h3>${booking.event}</h3>
-        <div class="details">
-          ${booking.day}<br>
-          ${booking.time}<br>
-          Reference: ${booking.reference}
-        </div>
-        <div class="notice">Status: ${booking.status}</div>
-        ${
-          booking.status !== "Cancelled"
-          ? `<button class="book-btn" onclick="cancelBooking(${index})">Cancel Booking</button>`
-          : `<p style="color:#a04b43;font-weight:bold;">This booking has been cancelled.</p>`
-        }
-      </div>
-    `).join("");
+    let html = "";
+
+    bookings.forEach(function(booking, index) {
+      html +=
+        '<div class="event">' +
+        '<div class="tag">BOOKING</div>' +
+        '<h3>' + booking.event + '</h3>' +
+        '<div class="details">' +
+        booking.day + '<br>' +
+        booking.time + '<br>' +
+        'Reference: ' + booking.reference +
+        '</div>' +
+        '<div class="notice">Status: ' + booking.status + '</div>';
+
+      if (booking.status !== "Cancelled") {
+        html +=
+          '<button class="book-btn" onclick="cancelBooking(' + index + ')">' +
+          'Cancel Booking</button>';
+      } else {
+        html +=
+          '<p style="color:#a04b43;font-weight:bold;">This booking has been cancelled.</p>';
+      }
+
+      html += '</div>';
+    });
+
+    list.innerHTML = html;
   }
 
   window.scrollTo(0, 0);
 }
+
 
 
 function cancelBooking(index) {
