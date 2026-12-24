@@ -1,0 +1,11 @@
+{
+  "name": "eternals-epm-platform",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/member", "apps/admin"],
+  "scripts": {
+    "dev:member": "npm run dev --workspace @eternals/member",
+    "dev:admin": "npm run dev --workspace @eternals/admin",
+    "build": "npm run build --workspace @eternals/member && npm run build --workspace @eternals/admin"
+  }
+}
