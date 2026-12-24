@@ -149,6 +149,14 @@ footer {text-align:center;color:#8992a1;font-size:11px;padding:15px;}
   </div>
 </section>
 
+<section id="myBookings" class="hidden">
+  <button class="back-btn" onclick="goHome()">← Back to Home</button>
+  <h2 class="section-title">My Bookings</h2>
+  <p class="muted" style="margin-bottom:18px;">Your saved Eternals activities.</p>
+  <div id="bookingsList"></div>
+</section>
+
+
 </main>
 
 <footer>ETERNALS EPM · EVERY PLAYER MATTERS</footer>
@@ -156,7 +164,7 @@ footer {text-align:center;color:#8992a1;font-size:11px;padding:15px;}
 <nav class="bottom-nav">
  <div class="nav-item active"><span class="symbol">⌂</span>Home</div>
  <div class="nav-item" onclick="comingSoon('Discover')"><span class="symbol">◎</span>Discover</div>
- <div class="nav-item" onclick="comingSoon('Bookings')"><span class="symbol">▣</span>Bookings</div>
+ <div class="nav-item" onclick="showBookings()"><span class="symbol">▣</span>Bookings</div>
  <div class="nav-item" onclick="comingSoon('Wallet')"><span class="symbol">▤</span>Wallet</div>
  <div class="nav-item" onclick="comingSoon('Profile')"><span class="symbol">♙</span>Profile</div>
 </nav>
@@ -182,6 +190,7 @@ function openEvent(id) {
 function goHome() {
   document.getElementById("eventDetails").classList.add("hidden");
   document.getElementById("bookingConfirmation").classList.add("hidden");
+  document.getElementById("myBookings").classList.add("hidden");
   document.getElementById("home").classList.remove("hidden");
   window.scrollTo(0, 0);
 }
@@ -232,7 +241,43 @@ function bookingMessage() {
   }
 }
 
+function showBookings() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("eventDetails").classList.add("hidden");
+  document.getElementById("bookingConfirmation").classList.add("hidden");
+  document.getElementById("myBookings").classList.remove("hidden");
 
+  const bookings = JSON.parse(
+    localStorage.getItem("eternalsBookings") || "[]"
+  );
+
+  const list = document.getElementById("bookingsList");
+
+  if (bookings.length === 0) {
+    list.innerHTML = `
+      <div class="detail-card">
+        <h3>No bookings yet</h3>
+        <p class="muted">Your confirmed bookings will appear here.</p>
+      </div>
+    `;
+  } else {
+    list.innerHTML = bookings.map(booking => `
+      <div class="event">
+        <div class="tag">CONFIRMED BOOKING</div>
+        <h3>${booking.event}</h3>
+        <div class="details">
+          ${booking.day}<br>
+          ${booking.time}<br>
+          Reference: ${booking.reference}
+        </div>
+        <div class="notice">Status: ${booking.status}</div>
+      </div>
+    `).join("");
+  }
+
+  window.scrollTo(0, 0);
+}
+ 
 function comingSoon(section) {
  alert(section+" will be available in an upcoming update.");
 }
