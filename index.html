@@ -155,56 +155,7 @@ footer {text-align:center;color:#8992a1;font-size:11px;padding:15px;}
  
 <h2 class="section-title">Upcoming Games</h2>
 
-<div class="event event-horizontal">
-  <div class="event-info">
-    <div class="tag">CRICKET</div>
-    <h3>Turf Cricket</h3>
-    <div class="details">
-      Every Tuesday · 9:00 PM<br>
-      Andheri / nearby venues<br>
-      Booking opens: To be announced
-    </div>
-    <div class="day">BOOKING NOT OPEN</div>
-  </div>
-  <div class="event-actions">
-    <button class="view-btn" onclick="notifyMe('Turf Cricket')">Notify Me</button>
-    <button class="view-btn secondary-btn" onclick="openEvent('turf')">View Details</button>
-  </div>
-</div>
-
-<div class="event event-horizontal">
-  <div class="event-info">
-    <div class="tag">RACQUET SPORTS</div>
-    <h3>Pickleball</h3>
-    <div class="details">
-      Every Thursday · 9:00 PM<br>
-      Andheri / nearby venues<br>
-      Booking opens: To be announced
-    </div>
-    <div class="day">BOOKING NOT OPEN</div>
-  </div>
-  <div class="event-actions">
-    <button class="view-btn" onclick="notifyMe('Pickleball')">Notify Me</button>
-    <button class="view-btn secondary-btn" onclick="openEvent('pickleball')">View Details</button>
-  </div>
-</div>
-
-<div class="event event-horizontal">
-  <div class="event-info">
-    <div class="tag">CRICKET</div>
-    <h3>Leather Cricket</h3>
-    <div class="details">
-      Every Sunday · 9:00 AM<br>
-      Andheri / nearby venues<br>
-      Booking opens: To be announced
-    </div>
-    <div class="day">BOOKING NOT OPEN</div>
-  </div>
-  <div class="event-actions">
-    <button class="view-btn" onclick="notifyMe('Leather Cricket')">Notify Me</button>
-    <button class="view-btn secondary-btn" onclick="openEvent('leather')">View Details</button>
-  </div>
-</div>
+<div id="eventCards"></div>
 
 
   <div class="community">
@@ -228,7 +179,7 @@ footer {text-align:center;color:#8992a1;font-size:11px;padding:15px;}
    <div class="notice">
     Event dates, fees and available seats will be confirmed when the session is published.
    </div>
-   <button class="book-btn" onclick="bookingMessage()">Book Now</button>
+   <button class="book-btn" id="detailBookButton" onclick="bookingMessage()">Book Now</button>
   </div>
  </section>
  
@@ -278,6 +229,8 @@ footer {text-align:center;color:#8992a1;font-size:11px;padding:15px;}
 
 <script>
 
+let selectedEventId = null;
+
 const events = {
   turf: {
     name: "Turf Cricket",
@@ -303,15 +256,101 @@ const events = {
 };
 
 
+function getBookings() {
+  return JSON.parse(localStorage.getItem("eternalsBookings") || "[]");
+}
+
+function isBookingOpen(event) {
+  if (!event.bookingOpens) return false;
+  const openingTime = new Date(event.bookingOpens).getTime();
+  return !Number.isNaN(openingTime) && Date.now() >= openingTime;
+}
+
+function hasActiveBooking(eventName) {
+  return getBookings().some(function(booking) {
+    return booking.event === eventName && booking.status !== "Cancelled";
+  });
+}
+
+function formatOpeningTime(value) {
+  if (!value) return "To be announced";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "To be announced";
+  return date.toLocaleString("en-IN", {
+    day: "numeric", month: "short", year: "numeric",
+    hour: "numeric", minute: "2-digit"
+  });
+}
+
+function renderEventCards() {
+  const container = document.getElementById("eventCards");
+  if (!container) return;
+
+  let html = "";
+  ["turf", "pickleball", "leather"].forEach(function(id) {
+    const event = events[id];
+    const open = isBookingOpen(event);
+    const booked = hasActiveBooking(event.name);
+    const categoryLabel = event.category === "Racquet Sports" ? "RACQUET SPORTS" : "CRICKET";
+    let mainButton;
+
+    if (booked) {
+      mainButton = '<button class="view-btn" disabled style="background:#e9edf3;color:#536176;cursor:default;">Booking Confirmed</button>';
+    } else if (open) {
+      mainButton = '<button class="view-btn" onclick="bookEvent(\'' + id + '\')">Book Now</button>';
+    } else {
+      mainButton = '<button class="view-btn" onclick="notifyMe(\'' + event.name + '\')">Notify Me</button>';
+    }
+
+    html += '<div class="event event-horizontal">' +
+      '<div class="event-info">' +
+        '<div class="tag">' + categoryLabel + '</div>' +
+        '<h3>' + event.name + '</h3>' +
+        '<div class="details">' + event.day + ' · ' + event.time + '<br>' +
+          'Andheri / nearby venues<br>' +
+          'Booking opens: ' + formatOpeningTime(event.bookingOpens) +
+        '</div>' +
+        '<div class="day">' + (booked ? 'BOOKING CONFIRMED' : open ? 'BOOKING OPEN' : 'BOOKING NOT OPEN') + '</div>' +
+      '</div>' +
+      '<div class="event-actions">' + mainButton +
+        '<button class="view-btn secondary-btn" onclick="openEvent(\'' + id + '\')">View Details</button>' +
+      '</div>' +
+    '</div>';
+  });
+
+  container.innerHTML = html;
+}
+
+function bookEvent(id) {
+  openEvent(id);
+  if (isBookingOpen(events[id]) && !hasActiveBooking(events[id].name)) {
+    bookingMessage();
+  }
+}
+
 function openEvent(id) {
- const event = events[id];
- document.getElementById("eventCategory").textContent=event.category;
- document.getElementById("eventName").textContent=event.name;
- document.getElementById("eventDay").textContent=event.day;
- document.getElementById("eventTime").textContent=event.time;
- document.getElementById("home").classList.add("hidden");
- document.getElementById("eventDetails").classList.remove("hidden");
- window.scrollTo(0,0);
+  const event = events[id];
+  selectedEventId = id;
+  document.getElementById("eventCategory").textContent = event.category;
+  document.getElementById("eventName").textContent = event.name;
+  document.getElementById("eventDay").textContent = event.day;
+  document.getElementById("eventTime").textContent = event.time;
+
+  const button = document.getElementById("detailBookButton");
+  if (hasActiveBooking(event.name)) {
+    button.textContent = "Booking Confirmed";
+    button.disabled = true;
+  } else if (isBookingOpen(event)) {
+    button.textContent = "Book Now";
+    button.disabled = false;
+  } else {
+    button.textContent = "Booking Not Open";
+    button.disabled = true;
+  }
+
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("eventDetails").classList.remove("hidden");
+  window.scrollTo(0, 0);
 }
 
 function goHome() {
@@ -319,6 +358,7 @@ function goHome() {
   document.getElementById("bookingConfirmation").classList.add("hidden");
   document.getElementById("myBookings").classList.add("hidden");
   document.getElementById("home").classList.remove("hidden");
+  renderEventCards();
   window.scrollTo(0, 0);
 }
 
@@ -327,60 +367,44 @@ function goHome() {
 
 
 function bookingMessage() {
-  const eventName = document.getElementById("eventName").textContent;
-  const eventTime = document.getElementById("eventTime").textContent;
-  const eventDay = document.getElementById("eventDay").textContent;
-
-  const bookings = JSON.parse(
-    localStorage.getItem("eternalsBookings") || "[]"
-  );
-
- const alreadyBooked = bookings.some(
-  booking => booking.event === eventName &&
-             booking.status !== "Cancelled"
-);
-
-  if (alreadyBooked) {
-    alert("You already have a booking for this event.");
+  const event = events[selectedEventId];
+  if (!event || !isBookingOpen(event)) {
+    alert("Booking has not opened for this activity yet.");
     return;
   }
 
-  const confirmed = confirm(
-    "Confirm your demo booking for " + eventName + "?"
-  );
+  const eventName = event.name;
+  const bookings = getBookings();
+  const alreadyBooked = bookings.some(function(booking) {
+    return booking.event === eventName && booking.status !== "Cancelled";
+  });
 
-  if (confirmed) {
+  if (alreadyBooked) {
+    alert("You already have a booking for this event.");
+    renderEventCards();
+    return;
+  }
+
+  if (confirm("Confirm your demo booking for " + eventName + "?")) {
     const reference = "EPM-" + Date.now().toString().slice(-6);
-
-    const booking = {
+    bookings.unshift({
       reference: reference,
       event: eventName,
-      day: eventDay,
-      time: eventTime,
+      day: event.day,
+      time: event.time,
       status: "Confirmed"
-    };
-
-    bookings.unshift(booking);
-
-    localStorage.setItem(
-      "eternalsBookings",
-      JSON.stringify(bookings)
-    );
+    });
+    localStorage.setItem("eternalsBookings", JSON.stringify(bookings));
 
     document.getElementById("bookingReference").textContent = reference;
     document.getElementById("confirmedEvent").textContent = eventName;
-    document.getElementById("confirmedSchedule").textContent =
-      eventDay + " | " + eventTime;
-
+    document.getElementById("confirmedSchedule").textContent = event.day + " | " + event.time;
     document.getElementById("eventDetails").classList.add("hidden");
     document.getElementById("bookingConfirmation").classList.remove("hidden");
-
+    renderEventCards();
     window.scrollTo(0, 0);
   }
 }
-
-
-
 
 function showBookings() {
   document.getElementById("home").classList.add("hidden");
@@ -459,6 +483,7 @@ function cancelBooking(index) {
 
   alert("Your booking has been cancelled.");
 
+  renderEventCards();
   showBookings();
 }
 
@@ -471,6 +496,7 @@ function notifyMe(eventName) {
 function comingSoon(section) {
  alert(section+" will be available in an upcoming update.");
 }
+renderEventCards();
 </script>
 </body>
 </html>
