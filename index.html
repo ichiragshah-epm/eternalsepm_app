@@ -26,10 +26,39 @@ main {max-width:650px;margin:auto;padding:22px 18px;}
 .welcome h2 {margin:0 0 7px;font-size:22px;}
 .muted {color:#748094;font-size:14px;margin:0;}
 .section-title {font-size:19px;margin:24px 0 14px;}
-.event {
- background:white;border-radius:14px;padding:18px;margin-bottom:15px;
- border:1px solid #e7eaf0;box-shadow:0 4px 12px #14233d0d;
+
+.event-horizontal {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
 }
+
+.event-info {
+  flex:1;
+  min-width:0;
+}
+
+.event-info h3 {
+  margin:10px 0 7px;
+}
+
+.event-actions {
+  width:112px;
+  flex-shrink:0;
+}
+
+.event-actions button {
+  font-size:12px;
+  padding:10px 6px;
+  margin-top:8px;
+}
+
+.secondary-btn {
+  background:#e9edf3;
+  color:#172b4d;
+}
+
 .event-top {display:flex;justify-content:space-between;align-items:center;gap:8px;}
 .tag {color:#a77b2b;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;}
 .day {background:#f8f1e3;color:#8d6827;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:bold;}
@@ -85,28 +114,60 @@ footer {text-align:center;color:#8992a1;font-size:11px;padding:15px;}
    <p class="muted">Find your next game. Meet your community.</p>
   </div>
 
-  <h2 class="section-title">Upcoming Games</h2>
+ 
+<h2 class="section-title">Upcoming Games</h2>
 
-  <div class="event">
-   <div class="event-top"><div class="tag">Cricket</div><div class="day">EVERY TUESDAY</div></div>
-   <h3>Turf Cricket</h3>
-   <div class="details">◷ &nbsp;9:00 PM<br>⌖ &nbsp;Andheri / nearby venues<br>₹ &nbsp;Fee to be announced</div>
-   <button class="view-btn" onclick="openEvent('turf')">View Event</button>
+<div class="event event-horizontal">
+  <div class="event-info">
+    <div class="tag">CRICKET</div>
+    <h3>Turf Cricket</h3>
+    <div class="details">
+      Every Tuesday · 9:00 PM<br>
+      Andheri / nearby venues<br>
+      Booking opens: To be announced
+    </div>
+    <div class="day">BOOKING NOT OPEN</div>
   </div>
+  <div class="event-actions">
+    <button class="view-btn" onclick="notifyMe('Turf Cricket')">Notify Me</button>
+    <button class="view-btn secondary-btn" onclick="openEvent('turf')">View Details</button>
+  </div>
+</div>
 
-  <div class="event">
-   <div class="event-top"><div class="tag">Racquet Sports</div><div class="day">EVERY THURSDAY</div></div>
-   <h3>Pickleball</h3>
-   <div class="details">◷ &nbsp;9:00 PM<br>⌖ &nbsp;Andheri / nearby venues<br>₹ &nbsp;Fee to be announced</div>
-   <button class="view-btn" onclick="openEvent('pickleball')">View Event</button>
+<div class="event event-horizontal">
+  <div class="event-info">
+    <div class="tag">RACQUET SPORTS</div>
+    <h3>Pickleball</h3>
+    <div class="details">
+      Every Thursday · 9:00 PM<br>
+      Andheri / nearby venues<br>
+      Booking opens: To be announced
+    </div>
+    <div class="day">BOOKING NOT OPEN</div>
   </div>
+  <div class="event-actions">
+    <button class="view-btn" onclick="notifyMe('Pickleball')">Notify Me</button>
+    <button class="view-btn secondary-btn" onclick="openEvent('pickleball')">View Details</button>
+  </div>
+</div>
 
-  <div class="event">
-   <div class="event-top"><div class="tag">Cricket</div><div class="day">EVERY SUNDAY</div></div>
-   <h3>Leather Cricket</h3>
-   <div class="details">◷ &nbsp;9:00 AM<br>⌖ &nbsp;Andheri / nearby venues<br>₹ &nbsp;Fee to be announced</div>
-   <button class="view-btn" onclick="openEvent('leather')">View Event</button>
+<div class="event event-horizontal">
+  <div class="event-info">
+    <div class="tag">CRICKET</div>
+    <h3>Leather Cricket</h3>
+    <div class="details">
+      Every Sunday · 9:00 AM<br>
+      Andheri / nearby venues<br>
+      Booking opens: To be announced
+    </div>
+    <div class="day">BOOKING NOT OPEN</div>
   </div>
+  <div class="event-actions">
+    <button class="view-btn" onclick="notifyMe('Leather Cricket')">Notify Me</button>
+    <button class="view-btn secondary-btn" onclick="openEvent('leather')">View Details</button>
+  </div>
+</div>
+
 
   <div class="community">
    <h3>Every participation matters.</h3>
@@ -341,6 +402,11 @@ function cancelBooking(index) {
   alert("Your booking has been cancelled.");
 
   showBookings();
+}
+
+ 
+function notifyMe(eventName) {
+  alert("You will be notified when booking opens for " + eventName + ". Notification functionality will be activated later.");
 }
 
  
