@@ -188,6 +188,7 @@ function goHome() {
 
 
 
+
 function bookingMessage() {
   const eventName = document.getElementById("eventName").textContent;
   const eventTime = document.getElementById("eventTime").textContent;
@@ -198,9 +199,28 @@ function bookingMessage() {
   );
 
   if (confirmed) {
-    document.getElementById("bookingReference").textContent =
-      "EPM-" + Date.now().toString().slice(-6);
+    const reference = "EPM-" + Date.now().toString().slice(-6);
 
+    const booking = {
+      reference: reference,
+      event: eventName,
+      day: eventDay,
+      time: eventTime,
+      status: "Confirmed"
+    };
+
+    const bookings = JSON.parse(
+      localStorage.getItem("eternalsBookings") || "[]"
+    );
+
+    bookings.unshift(booking);
+
+    localStorage.setItem(
+      "eternalsBookings",
+      JSON.stringify(bookings)
+    );
+
+    document.getElementById("bookingReference").textContent = reference;
     document.getElementById("confirmedEvent").textContent = eventName;
     document.getElementById("confirmedSchedule").textContent =
       eventDay + " | " + eventTime;
@@ -211,6 +231,7 @@ function bookingMessage() {
     window.scrollTo(0, 0);
   }
 }
+
 
 function comingSoon(section) {
  alert(section+" will be available in an upcoming update.");
