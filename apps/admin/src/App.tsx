@@ -1,6 +1,6 @@
 export default function App() {
   return <main className="page admin-page">
-    <header className="topbar"><div className="brand-mark">E</div><div><strong>ETERNALS EPM</strong><span>ADMINISTRATION</span></div></header>
+    <header className="topbar"><img className="brand-logo" src="/eternalsepm_app/446551.webp" alt="Eternals EPM logo" /><div><strong>ETERNALS EPM</strong><span>ADMINISTRATION</span></div></header>
     <section className="hero">
       <p className="eyebrow">ADMIN PORTAL</p>
       <h1>Run the community.<br /><em>Make every player matter.</em></h1>
