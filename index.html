@@ -161,7 +161,30 @@ function goHome() {
  window.scrollTo(0,0);
 }
 function bookingMessage() {
- alert("Online booking is coming soon! Stay tuned.");
+ 
+function bookingMessage() {
+  const eventName = document.getElementById("eventName").textContent;
+  const eventTime = document.getElementById("eventTime").textContent;
+  const eventDay = document.getElementById("eventDay").textContent;
+
+  const confirmed = confirm(
+    "BOOKING SUMMARY\n\n" +
+    "Activity: " + eventName + "\n" +
+    "Day: " + eventDay + "\n" +
+    "Time: " + eventTime + "\n" +
+    "Fee: To be announced\n\n" +
+    "Would you like to continue with this demo booking?"
+  );
+
+  if (confirmed) {
+    alert(
+      "BOOKING DEMO SUCCESSFUL!\n\n" +
+      "Your " + eventName + " booking journey is complete.\n\n" +
+      "Actual bookings and payments will be enabled in a future update."
+    );
+  }
+}
+;
 }
 function comingSoon(section) {
  alert(section+" will be available in an upcoming update.");
