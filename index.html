@@ -277,11 +277,31 @@ footer {text-align:center;color:#8992a1;font-size:11px;padding:15px;}
 </nav>
 
 <script>
+
 const events = {
- turf: {name:"Turf Cricket",category:"Cricket",day:"Every Tuesday",time:"9:00 PM"},
- pickleball: {name:"Pickleball",category:"Racquet Sports",day:"Every Thursday",time:"9:00 PM"},
- leather: {name:"Leather Cricket",category:"Cricket",day:"Every Sunday",time:"9:00 AM"}
+  turf: {
+    name: "Turf Cricket",
+    category: "Cricket",
+    day: "Every Tuesday",
+    time: "9:00 PM",
+    bookingOpens: ""
+  },
+  pickleball: {
+    name: "Pickleball",
+    category: "Racquet Sports",
+    day: "Every Thursday",
+    time: "9:00 PM",
+    bookingOpens: ""
+  },
+  leather: {
+    name: "Leather Cricket",
+    category: "Cricket",
+    day: "Every Sunday",
+    time: "9:00 AM",
+    bookingOpens: ""
+  }
 };
+
 
 function openEvent(id) {
  const event = events[id];
