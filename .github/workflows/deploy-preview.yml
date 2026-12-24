@@ -1,0 +1,59 @@
+name: Deploy Eternals EPM preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Build member and admin websites
+        run: |
+          npm run build --workspace @eternals/member -- --outDir ../../dist/member
+          npm run build --workspace @eternals/admin -- --outDir ../../dist/admin
+      - name: Add preview landing page
+        run: |
+          cat > dist/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+            <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Eternals EPM previews</title></head>
+            <body style="font-family:Arial,sans-serif;background:#081a2d;color:#f7f2e8;display:grid;place-items:center;min-height:100vh;margin:0">
+              <main style="text-align:center;padding:32px"><h1>Eternals EPM</h1><p>Choose a preview</p><p><a style="color:#e6bd68;margin:12px" href="./member/">Member website</a><a style="color:#e6bd68;margin:12px" href="./admin/">Admin website</a></p></main>
+            </body>
+          </html>
+          EOF
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
