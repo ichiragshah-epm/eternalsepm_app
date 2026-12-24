@@ -6,275 +6,166 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eternals EPM</title>
 <style>
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f5f8;
-  color: #14233d;
-  padding-bottom: 85px;
+ margin:0; font-family:Arial,sans-serif;
+ background:#f3f5f8; color:#14233d;
+ padding-bottom:85px;
 }
 header {
-  background: #101e36;
-  color: white;
-  padding: 22px 20px 28px;
-  border-bottom: 4px solid #d6ad59;
+ background:#101e36; color:white; padding:22px 20px 28px;
+ border-bottom:4px solid #d6ad59;
 }
-.brand-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.logo {
-  width: 66px;
-  height: 66px;
-  object-fit: contain;
-  background: white;
-  border-radius: 10px;
-  padding: 3px;
-}
-.brand-name {
-  color: #e5bd6a;
-  font-size: 13px;
-  letter-spacing: 3px;
-  font-weight: bold;
-}
-header h1 {
-  font-size: 25px;
-  margin: 22px 0 6px;
-}
-header p {
-  color: #d4dce8;
-  margin: 0;
-  font-size: 14px;
-}
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 22px 18px;
-}
-.welcome {
-  margin-bottom: 25px;
-}
-.welcome h2 {
-  margin: 0 0 7px;
-  font-size: 22px;
-}
-.muted {
-  color: #748094;
-  font-size: 14px;
-  margin: 0;
-}
-.section-title {
-  font-size: 19px;
-  margin: 24px 0 14px;
-}
+.brand-row {display:flex;align-items:center;gap:14px;}
+.logo {width:66px;height:66px;object-fit:contain;background:white;border-radius:10px;padding:3px;}
+.brand-name {color:#e5bd6a;font-size:13px;letter-spacing:3px;font-weight:bold;}
+header h1 {font-size:25px;margin:22px 0 6px;}
+header p {color:#d4dce8;margin:0;font-size:14px;}
+main {max-width:650px;margin:auto;padding:22px 18px;}
+.welcome {margin-bottom:25px;}
+.welcome h2 {margin:0 0 7px;font-size:22px;}
+.muted {color:#748094;font-size:14px;margin:0;}
+.section-title {font-size:19px;margin:24px 0 14px;}
 .event {
-  background: white;
-  border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 15px;
-  border: 1px solid #e7eaf0;
-  box-shadow: 0 4px 12px rgba(20,35,61,0.05);
+ background:white;border-radius:14px;padding:18px;margin-bottom:15px;
+ border:1px solid #e7eaf0;box-shadow:0 4px 12px #14233d0d;
 }
-.event-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.tag {
-  color: #a77b2b;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-.day {
-  background: #f8f1e3;
-  color: #8d6827;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: bold;
-}
-.event h3 {
-  font-size: 20px;
-  margin: 13px 0 10px;
-}
-.details {
-  color: #647084;
-  font-size: 14px;
-  line-height: 1.9;
-}
-.details span { margin-right: 6px; }
-.view-btn {
-  display: block;
-  width: 100%;
-  background: #172b4d;
-  color: white;
-  border: 0;
-  border-radius: 9px;
-  padding: 13px;
-  margin-top: 15px;
-  font-weight: bold;
-  font-size: 14px;
-}
-.community {
-  background: #172b4d;
-  color: white;
-  border-radius: 14px;
-  padding: 20px;
-  margin-top: 25px;
-}
-.community h3 {
-  margin: 0 0 8px;
-  color: #e5bd6a;
-}
-.community p {
-  font-size: 14px;
-  line-height: 1.6;
-  color: #d6dce6;
-  margin: 0;
-}
+.event-top {display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.tag {color:#a77b2b;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;}
+.day {background:#f8f1e3;color:#8d6827;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:bold;}
+.event h3 {font-size:20px;margin:13px 0 10px;}
+.details {color:#647084;font-size:14px;line-height:1.9;}
+button {cursor:pointer;font-weight:bold;font-size:14px;border:0;border-radius:9px;padding:13px;}
+.view-btn,.book-btn {width:100%;background:#172b4d;color:white;margin-top:15px;}
+.community {background:#172b4d;color:white;border-radius:14px;padding:20px;margin-top:25px;}
+.community h3 {margin:0 0 8px;color:#e5bd6a;}
+.community p {font-size:14px;line-height:1.6;color:#d6dce6;margin:0;}
 .bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: white;
-  border-top: 1px solid #e4e7ed;
-  display: flex;
-  justify-content: space-around;
-  padding: 12px 4px 10px;
-  z-index: 10;
+ position:fixed;bottom:0;left:0;right:0;background:white;
+ border-top:1px solid #e4e7ed;display:flex;justify-content:space-around;
+ padding:12px 4px 10px;z-index:10;
 }
-.nav-item {
-  color: #8992a1;
-  text-decoration: none;
-  text-align: center;
-  font-size: 11px;
-  min-width: 55px;
-}
-.nav-item .symbol {
-  display: block;
-  font-size: 20px;
-  margin-bottom: 5px;
-}
-.nav-item.active {
-  color: #a77b2b;
-  font-weight: bold;
-}
-footer {
-  text-align: center;
-  color: #8992a1;
-  font-size: 11px;
-  padding: 15px;
-}
+.nav-item {color:#8992a1;text-align:center;font-size:11px;min-width:55px;}
+.nav-item .symbol {display:block;font-size:20px;margin-bottom:5px;}
+.nav-item.active {color:#a77b2b;font-weight:bold;}
+footer {text-align:center;color:#8992a1;font-size:11px;padding:15px;}
+.hidden {display:none!important;}
+.back-btn {background:#e9edf3;color:#172b4d;margin-bottom:20px;}
+.detail-card {background:white;border-radius:14px;padding:22px;box-shadow:0 4px 12px #14233d0d;}
+.detail-card h2 {font-size:25px;margin:12px 0;}
+.detail-line {padding:14px 0;border-bottom:1px solid #edf0f4;font-size:14px;color:#596579;}
+.detail-line strong {display:block;color:#172b4d;margin-bottom:5px;}
+.notice {background:#f8f1e3;color:#77591f;padding:13px;border-radius:9px;font-size:13px;line-height:1.5;margin-top:18px;}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand-row">
-    <img class="logo" src="446551.webp" alt="Eternals EPM Logo">
-    <div>
-      <div class="brand-name">ETERNALS EPM</div>
-      <div style="font-size:12px;margin-top:5px;color:#dce2eb;">
-        Every Player Matters
-      </div>
-    </div>
+ <div class="brand-row">
+  <img class="logo" src="446551.webp" alt="Eternals EPM Logo">
+  <div>
+   <div class="brand-name">ETERNALS EPM</div>
+   <div style="font-size:12px;margin-top:5px;color:#dce2eb;">Every Player Matters</div>
   </div>
-  <h1>Play. Connect. Belong.</h1>
-  <p>Your sporting community starts here.</p>
+ </div>
+ <h1>Play. Connect. Belong.</h1>
+ <p>Your sporting community starts here.</p>
 </header>
 
 <main>
-  <section class="welcome">
-    <h2>Welcome to Eternals!</h2>
-    <p class="muted">Find your next game. Meet your community.</p>
-  </section>
+ <section id="home">
+  <div class="welcome">
+   <h2>Welcome to Eternals!</h2>
+   <p class="muted">Find your next game. Meet your community.</p>
+  </div>
 
   <h2 class="section-title">Upcoming Games</h2>
 
   <div class="event">
-    <div class="event-top">
-      <div class="tag">Cricket</div>
-      <div class="day">EVERY TUESDAY</div>
-    </div>
-    <h3>Turf Cricket</h3>
-    <div class="details">
-      <div>◷ &nbsp;9:00 PM</div>
-      <div>⌖ &nbsp;Andheri / nearby venues</div>
-      <div>₹ &nbsp;Fee to be announced</div>
-    </div>
-    <button class="view-btn" onclick="showMessage()">View Event</button>
+   <div class="event-top"><div class="tag">Cricket</div><div class="day">EVERY TUESDAY</div></div>
+   <h3>Turf Cricket</h3>
+   <div class="details">◷ &nbsp;9:00 PM<br>⌖ &nbsp;Andheri / nearby venues<br>₹ &nbsp;Fee to be announced</div>
+   <button class="view-btn" onclick="openEvent('turf')">View Event</button>
   </div>
 
   <div class="event">
-    <div class="event-top">
-      <div class="tag">Racquet Sports</div>
-      <div class="day">EVERY THURSDAY</div>
-    </div>
-    <h3>Pickleball</h3>
-    <div class="details">
-      <div>◷ &nbsp;9:00 PM</div>
-      <div>⌖ &nbsp;Andheri / nearby venues</div>
-      <div>₹ &nbsp;Fee to be announced</div>
-    </div>
-    <button class="view-btn" onclick="showMessage()">View Event</button>
+   <div class="event-top"><div class="tag">Racquet Sports</div><div class="day">EVERY THURSDAY</div></div>
+   <h3>Pickleball</h3>
+   <div class="details">◷ &nbsp;9:00 PM<br>⌖ &nbsp;Andheri / nearby venues<br>₹ &nbsp;Fee to be announced</div>
+   <button class="view-btn" onclick="openEvent('pickleball')">View Event</button>
   </div>
 
   <div class="event">
-    <div class="event-top">
-      <div class="tag">Cricket</div>
-      <div class="day">EVERY SUNDAY</div>
-    </div>
-    <h3>Leather Cricket</h3>
-    <div class="details">
-      <div>◷ &nbsp;9:00 AM</div>
-      <div>⌖ &nbsp;Andheri / nearby venues</div>
-      <div>₹ &nbsp;Fee to be announced</div>
-    </div>
-    <button class="view-btn" onclick="showMessage()">View Event</button>
+   <div class="event-top"><div class="tag">Cricket</div><div class="day">EVERY SUNDAY</div></div>
+   <h3>Leather Cricket</h3>
+   <div class="details">◷ &nbsp;9:00 AM<br>⌖ &nbsp;Andheri / nearby venues<br>₹ &nbsp;Fee to be announced</div>
+   <button class="view-btn" onclick="openEvent('leather')">View Event</button>
   </div>
 
   <div class="community">
-    <h3>Every participation matters.</h3>
-    <p>Come for the game. Stay for the friendships. Everyone is welcome at Eternals.</p>
+   <h3>Every participation matters.</h3>
+   <p>Come for the game. Stay for the friendships. Everyone is welcome at Eternals.</p>
   </div>
+ </section>
+
+ <section id="eventDetails" class="hidden">
+  <button class="back-btn" onclick="goHome()">← Back to games</button>
+  <div class="detail-card">
+   <div class="tag" id="eventCategory">SPORT</div>
+   <h2 id="eventName">Event Name</h2>
+   <p class="muted" id="eventDay">Weekly session</p>
+
+   <div class="detail-line"><strong>Time</strong><span id="eventTime"></span></div>
+   <div class="detail-line"><strong>Venue</strong><span>Andheri / nearby venues</span></div>
+   <div class="detail-line"><strong>Participation fee</strong><span>To be announced</span></div>
+   <div class="detail-line"><strong>Available seats</strong><span>To be confirmed</span></div>
+
+   <div class="notice">
+    Event dates, fees and available seats will be confirmed when the session is published.
+   </div>
+   <button class="book-btn" onclick="bookingMessage()">Book Now</button>
+  </div>
+ </section>
 </main>
 
 <footer>ETERNALS EPM · EVERY PLAYER MATTERS</footer>
 
 <nav class="bottom-nav">
-  <a class="nav-item active" href="#" onclick="return navMessage('Home')">
-    <span class="symbol">⌂</span>Home
-  </a>
-  <a class="nav-item" href="#" onclick="return navMessage('Discover')">
-    <span class="symbol">◎</span>Discover
-  </a>
-  <a class="nav-item" href="#" onclick="return navMessage('Bookings')">
-    <span class="symbol">▣</span>Bookings
-  </a>
-  <a class="nav-item" href="#" onclick="return navMessage('Wallet')">
-    <span class="symbol">▤</span>Wallet
-  </a>
-  <a class="nav-item" href="#" onclick="return navMessage('Profile')">
-    <span class="symbol">♙</span>Profile
-  </a>
+ <div class="nav-item active"><span class="symbol">⌂</span>Home</div>
+ <div class="nav-item" onclick="comingSoon('Discover')"><span class="symbol">◎</span>Discover</div>
+ <div class="nav-item" onclick="comingSoon('Bookings')"><span class="symbol">▣</span>Bookings</div>
+ <div class="nav-item" onclick="comingSoon('Wallet')"><span class="symbol">▤</span>Wallet</div>
+ <div class="nav-item" onclick="comingSoon('Profile')"><span class="symbol">♙</span>Profile</div>
 </nav>
 
 <script>
-function showMessage() {
-  alert("Event details and bookings will be available soon!");
+const events = {
+ turf: {name:"Turf Cricket",category:"Cricket",day:"Every Tuesday",time:"9:00 PM"},
+ pickleball: {name:"Pickleball",category:"Racquet Sports",day:"Every Thursday",time:"9:00 PM"},
+ leather: {name:"Leather Cricket",category:"Cricket",day:"Every Sunday",time:"9:00 AM"}
+};
+
+function openEvent(id) {
+ const event = events[id];
+ document.getElementById("eventCategory").textContent=event.category;
+ document.getElementById("eventName").textContent=event.name;
+ document.getElementById("eventDay").textContent=event.day;
+ document.getElementById("eventTime").textContent=event.time;
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("eventDetails").classList.remove("hidden");
+ window.scrollTo(0,0);
 }
-function navMessage(section) {
-  if (section !== "Home") {
-    alert(section + " will be available in an upcoming update.");
-  }
-  return false;
+function goHome() {
+ document.getElementById("eventDetails").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+function bookingMessage() {
+ alert("Online booking is coming soon! Stay tuned.");
+}
+function comingSoon(section) {
+ alert(section+" will be available in an upcoming update.");
 }
 </script>
-
 </body>
 </html>
