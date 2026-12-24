@@ -2,13 +2,25 @@
 
 Eternals EPM is being developed as a responsive web platform. There is no Android app requirement.
 
-## Separate websites
-- `/member` — member-facing website.
-- `/admin` — separate administrator website.
-- Both will use one shared backend and database when that layer is implemented.
-- The existing root `index.html` remains the current prototype and is not replaced by this foundation work.
+## EP-01 — Separate website foundation
 
-## Member website
+The repository now contains two independent React + TypeScript + Vite web applications:
+- `apps/member` — member-facing website.
+- `apps/admin` — administrator website.
+
+The earlier `/member` and `/admin` static preview pages are retained as simple previews. The existing root `index.html` prototype is also unchanged.
+
+### Run locally
+- Install dependencies from the repository root with `npm install`.
+- Start member website: `npm run dev:member`.
+- Start admin website: `npm run dev:admin`.
+- Build both: `npm run build`.
+
+## Planned shared platform
+
+Both websites are intended to connect to one shared backend and database.
+
+### Member website
 - Registration and secure OTP login
 - Member profile
 - Communities, groups and sports discovery
@@ -19,7 +31,7 @@ Eternals EPM is being developed as a responsive web platform. There is no Androi
 - Cancellation, refund and on-time credit rules
 - Booking history and notifications
 
-## Admin website
+### Admin website
 - Super Admin, Community Admin and Group Admin roles
 - Admin authentication with multi-factor protection
 - Community, group and member management
@@ -30,14 +42,14 @@ Eternals EPM is being developed as a responsive web platform. There is no Androi
 - Audit trail
 
 ## Planned architecture
-- Responsive member and administrator web frontends
+- Separate responsive web applications
 - Shared API/backend
 - PostgreSQL database
 - OTP identity provider
 - Payment gateway suitable for India
 - Notification integrations
 
-## Current status
-This branch creates the separate website foundations only. It does not yet provide production authentication, backend storage, live booking concurrency, wallet accounting or payment processing. Those must be implemented and tested before real members use the platform.
+## Current status and limitations
+EP-01 establishes the two frontend application foundations and their separate entry points. It does not yet provide production authentication, backend storage, live booking concurrency, wallet accounting or payment processing. These capabilities belong to later backlog stories and must be tested before real members use the platform.
 
-The current GitHub Pages deployment can preview the static foundations at `/member/` and `/admin/` after merge and publication. Production backend features will require application hosting and a database; GitHub Pages alone is not sufficient.
+The static preview pages and existing root prototype do not make the production platform live. Production deployment will require suitable application hosting and a database; GitHub Pages alone is not sufficient for the complete platform.
